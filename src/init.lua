@@ -64,11 +64,11 @@ end
 --- `string.format` with styles: `ansi.format("{red}%s{reset} is gone", name)`. What the arguments say
 --- is never taken for a style.
 ---@param template string
----@param ... any
+---@param ... string | number | boolean | nil
 ---@return string
 function ansi.format(template, ...)
 	const styled, count = template:gsub("{(%l+)}", function(name)
-		const code = CODES[name]
+		const code = CODES[name --[[@as ansi.Style]]]
 		return code and (ansi.isColored and code or "") or nil
 	end)
 	const text = string.format(styled, ...)
@@ -76,13 +76,13 @@ function ansi.format(template, ...)
 end
 
 ---@param template string
----@param ... any
+---@param ... string | number | boolean | nil
 function ansi.printf(template, ...)
 	print(ansi.format(template, ...))
 end
 
 ---@param template string
----@param ... any
+---@param ... string | number | boolean | nil
 function ansi.eprintf(template, ...)
 	io.stderr:write(ansi.format(template, ...), "\n")
 end
@@ -137,7 +137,7 @@ function ansi.cut(text, columns)
 	if ansi.width(text) <= columns then return text end
 	if columns < 1 then return "" end
 	const out = {} ---@type string[]
-	local width, at = 0, 1
+	local width, at = 0, 1 ---@type integer, integer
 	local hasStyle = false
 	while at <= #text do
 		const from, to = text:find("^" .. ESCAPE, at)
@@ -146,7 +146,7 @@ function ansi.cut(text, columns)
 			hasStyle = true
 			at = to + 1
 		else
-			const character = text:match("^" .. CHARACTER, at) or text:sub(at, at)
+			const character = (text:match("^" .. CHARACTER, at) or text:sub(at, at)) --[[@as string]]
 			const taken = widthOf(character)
 			if width + taken > columns - 1 then break end
 			out[#out + 1] = character
