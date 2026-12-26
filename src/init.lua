@@ -14,6 +14,7 @@ const ansi = {}
 --- | "yellow"
 --- | "orange"
 --- | "blue"
+--- | "brightBlue"
 --- | "magenta"
 --- | "cyan"
 --- | "white"
@@ -29,6 +30,8 @@ const CODES = {
 	green = "\27[32m",
 	yellow = "\27[33m",
 	blue = "\27[34m",
+	-- The other one is hard to read on black in many terminals.
+	brightBlue = "\27[94m",
 	magenta = "\27[35m",
 	cyan = "\27[36m",
 	white = "\27[37m",
@@ -67,7 +70,7 @@ end
 ---@param ... string | number | boolean | nil
 ---@return string
 function ansi.format(template, ...)
-	const styled, count = template:gsub("{(%l+)}", function(name)
+	const styled, count = template:gsub("{(%a+)}", function(name)
 		const code = CODES[name --[[@as ansi.Style]]]
 		return code and (ansi.isColored and code or "") or nil
 	end)

@@ -11,7 +11,7 @@ local text = ansi.format("{dim}%d files", count)
 local word = ansi.colorize("cyan", "word")
 ```
 
-Styles are `bold`, `dim`, `underline`, `red`, `green`, `yellow`, `orange`, `blue`, `magenta`, `cyan`,
+Styles are `bold`, `dim`, `underline`, `red`, `green`, `yellow`, `orange`, `blue`, `brightBlue`, `magenta`, `cyan`,
 `white`, `gray` and `reset`. Only the template is searched for them, so the arguments may hold anything.
 
 | Function | |
